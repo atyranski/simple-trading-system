@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <!-- Shared logging properties -->
+    <Properties>
+        <Property name="LOG_DIR">logs</Property>
+        <Property name="LOG_PATTERN">
+            %d{yyyy-MM-dd HH:mm:ss.SSS} [%t] {%X{requestId}} %-5level | %36c{1.} - %msg%n
+        </Property>
+
+        <!-- Trace properties -->
+        <Property name="TRACE_FILE_NAME">trace.log</Property>
+        <Property name="TRACE_FILE_PATTERN">trace-%d{yyyy-MM-dd}-%i.log.gz</Property>
+        <Property name="TRACE_LOG_PATTERN">
+            %d{yyyy-MM-dd HH:mm:ss.SSS} %-5level - %msg%n
+        </Property>
+
+    </Properties>
+
+    <Appenders>
+        <!-- Console Appender -->
+        <Console name="ConsoleAppender" target="SYSTEM_OUT">
+            <PatternLayout>
+                <Pattern>${LOG_PATTERN}</Pattern>
+            </PatternLayout>
+        </Console>
+
+        <!-- Rolling File Appender (TRACE) -->
+        <RollingFile name="TraceFileAppender"
+                     fileName="${LOG_DIR}/${TRACE_FILE_NAME}"
+                     filePattern="${LOG_DIR}/${TRACE_FILE_PATTERN}">
+            <PatternLayout>
+                <Pattern>${TRACE_LOG_PATTERN}</Pattern>
+            </PatternLayout>
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1"/>
+                <SizeBasedTriggeringPolicy size="10MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="14"/>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <!-- TRACE logger (for WEB traces only) -->
+        <Logger name="com.atyranski.trading.infrastructure.input.web.interceptor.TraceLoggingInterceptor"
+                level="trace"
+                additivity="false">
+            <AppenderRef ref="TraceFileAppender"/>
+        </Logger>
+
+        <!-- Root logger (for all application logs of type INFO and above) -->
+        <Root level="info">
+            <AppenderRef ref="ConsoleAppender"/>
+        </Root>
+
+    </Loggers>
+
+</Configuration>

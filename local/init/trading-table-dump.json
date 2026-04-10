@@ -1,0 +1,98 @@
+{
+  "TradingTable": [
+    {
+      "PutRequest": {
+        "Item": {
+          "PK": { "S":  "ASSET" },
+          "SK": { "S":  "SYMBOL#AAPL"},
+          "EntityType": { "S":  "AssetEntity" },
+          "CreatedAt": { "S":  "2026-04-08T14:32:51.123456Z" },
+          "UpdatedAt": { "S":  "2026-04-08T14:32:51.123456Z" },
+          "Symbol": { "S":  "AAPL" },
+          "Name": { "S": "Apple Inc." },
+          "Price": { "N": "189.12" }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "PK": { "S":  "ASSET" },
+          "SK": { "S":  "SYMBOL#MSFT"},
+          "EntityType": { "S":  "AssetEntity" },
+          "CreatedAt": { "S":  "2026-04-08T14:32:51.123456Z" },
+          "UpdatedAt": { "S":  "2026-04-08T14:32:51.123456Z" },
+          "Symbol": { "S":  "MSFT" },
+          "Name": { "S": "Microsoft" },
+          "Price": { "N": "402.33" }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "PK": { "S":  "ASSET" },
+          "SK": { "S":  "SYMBOL#TSLA"},
+          "EntityType": { "S":  "AssetEntity" },
+          "CreatedAt": { "S":  "2026-04-08T14:32:51.123456Z" },
+          "UpdatedAt": { "S":  "2026-04-08T14:32:51.123456Z" },
+          "Symbol": { "S":  "TSLA" },
+          "Name": { "S": "Tesla" },
+          "Price": { "N": "215.40" }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "PK": { "S":  "USER#atyranski" },
+          "SK": { "S":  "ORDER#550e8400-e29b-41d4-a716-446655440000"},
+          "EntityType": { "S":  "OrderEntity" },
+          "CreatedAt": { "S":  "2026-04-08T14:32:51.123456Z" },
+          "UpdatedAt": { "S":  "2026-04-08T14:32:51.123456Z" },
+          "OrderId": { "S":  "550e8400-e29b-41d4-a716-446655440000" },
+          "UserId": { "S":  "atyranski" },
+          "Status": { "S": "COMPLETED" }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "PK": { "S":  "USER#atyranski" },
+          "SK": { "S":  "ORDER_ITEM#550e8400-e29b-41d4-a716-446655440000#AAPL"},
+          "EntityType": { "S":  "OrderItemEntity" },
+          "CreatedAt": { "S":  "2026-04-08T14:32:51.123456Z" },
+          "UpdatedAt": { "S":  "2026-04-08T14:32:51.123456Z" },
+          "OrderId": { "S":  "550e8400-e29b-41d4-a716-446655440000" },
+          "UserId": { "S":  "atyranski" },
+          "Symbol": { "S":  "AAPL" },
+          "Quantity": { "N": "5" },
+          "PriceAtPurchase": { "N": "189.12" },
+          "Status": { "S": "COMPLETED" },
+          "GSI_PortfolioPK": { "S": "USER#atyranski" },
+          "GSI_PortfolioSK": { "S": "STATUS#COMPLETED" }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "PK": { "S":  "USER#atyranski" },
+          "SK": { "S":  "ORDER_ITEM#550e8400-e29b-41d4-a716-446655440000#MSFT"},
+          "EntityType": { "S":  "OrderItemEntity" },
+          "CreatedAt": { "S":  "2026-04-08T14:32:51.123456Z" },
+          "UpdatedAt": { "S":  "2026-04-08T14:32:51.123456Z" },
+          "OrderId": { "S":  "550e8400-e29b-41d4-a716-446655440000" },
+          "UserId": { "S":  "atyranski" },
+          "Symbol": { "S":  "MSFT" },
+          "Quantity": { "N": "2" },
+          "PriceAtPurchase": { "N": "402.33" },
+          "Status": { "S": "COMPLETED" },
+          "GSI_PortfolioPK": { "S": "USER#atyranski" },
+          "GSI_PortfolioSK": { "S": "STATUS#COMPLETED" }
+        }
+      }
+    }
+  ]
+}

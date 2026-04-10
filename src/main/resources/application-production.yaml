@@ -1,0 +1,23 @@
+spring:
+  config:
+    activate:
+      on-profile: production
+    # Just for demonstration purposes, no real secrets manager is used
+    import: aws-secretsmanager:trading/prod
+
+application:
+  job:
+    simulation:
+      price-updater:
+        enabled: false
+
+infrastructure:
+  web:
+    security:
+      actuator:
+        username: 'undefined'
+        password: 'undefined'
+      swagger:
+        username: 'undefined'
+        password: 'undefined'
+      api-key: 'undefined'

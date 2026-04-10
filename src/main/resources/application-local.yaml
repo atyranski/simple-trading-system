@@ -1,0 +1,31 @@
+spring:
+  config:
+    activate:
+      on-profile: local
+  cloud:
+    aws:
+      region:
+        static: ${AWS_STATIC_REGION:us-central-1}
+      credentials:
+        access-key: ${AWS_ACCESS_KEY_ID:local}
+        secret-key: ${AWS_SECRET_KEY:local}
+      dynamodb:
+        endpoint: ${AWS_HOST_ENDPOINT:http://localhost:8000}
+
+application:
+  job:
+    simulation:
+      price-updater:
+        enabled: true
+        cron: '0/10 * * * * *'
+
+infrastructure:
+  web:
+    security:
+      actuator:
+        username: ${ACTUATOR_USERNAME:actuator}
+        password: ${ACTUATOR_PASSWORD:actuator}
+      swagger:
+        username: ${SWAGGER_USERNAME:swagger-ui}
+        password: ${SWAGGER_PASSWORD:swagger-ui}
+      api-key: ${APPLICATION_API_KEY:Qwertyuiop@123}
