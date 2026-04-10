@@ -1,0 +1,78 @@
+services:
+
+  # --- AWS DynamoDB local emulation
+  aws-dynamodb-local:
+    container_name: aws-dynamodb-local
+    image: amazon/dynamodb-local:latest
+    command: "-jar DynamoDBLocal.jar -sharedDb -inMemory"
+    ports:
+      - "8000:8000"
+    working_dir: /home/dynamodblocal
+    networks:
+      - trading-network
+    healthcheck:
+      test: [ "CMD", "wget", "-qO-", "http://localhost:8000" ]
+      interval: 5s
+      timeout: 2s
+      retries: 10
+
+  # --- AWS DynamoDB development admin UI
+  aws-dynamodb-admin:
+    container_name: aws-dynamodb-admin
+    image: aaronshaf/dynamodb-admin:latest
+    environment:
+      DYNAMO_ENDPOINT: http://aws-dynamodb-local:8000
+      AWS_REGION: eu-central-1
+      AWS_ACCESS_KEY_ID: local
+      AWS_SECRET_ACCESS_KEY: local
+    ports:
+      - "8001:8001"
+    depends_on:
+      - aws-dynamodb-local
+    networks:
+      - trading-network
+
+  # --- AWS CLI container for running initialization scripts (table creation + data population)
+  aws-init:
+    container_name: aws-init
+    image: amazon/aws-cli:latest
+    environment:
+      AWS_REGION: eu-central-1
+      AWS_ACCESS_KEY_ID: local
+      AWS_SECRET_ACCESS_KEY: local
+    volumes:
+      - ./init:/init
+    entrypoint: /bin/sh /init/initialize-table.sh
+    depends_on:
+      - aws-dynamodb-local
+    networks:
+      - trading-network
+
+  # --- Java Spring Boot API application
+  simple-trading-application:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: simple-trading-application
+    ports:
+      - "8080:8080"
+    environment:
+      SERVER_PORT: 8080
+      SPRING_PROFILES_ACTIVE: local
+      APPLICATION_API_KEY: Qwertyuiop@123
+      AWS_STATIC_REGION: us-central-1
+      AWS_ACCESS_KEY_ID: local
+      AWS_SECRET_KEY: local
+      AWS_HOST_ENDPOINT: http://aws-dynamodb-local:8000
+    depends_on:
+      - aws-init
+    healthcheck:
+      test: [ "CMD", "curl", "GET", "http://localhost:8080/trading/actuator/health || exit 1" ]
+      interval: 5s
+      timeout: 2s
+      retries: 10
+    networks:
+      - trading-network
+
+networks:
+  trading-network:
