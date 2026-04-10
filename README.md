@@ -183,20 +183,7 @@ This starts:
 To run only trading application, use maven command to run Spring Boot application with specified profile:
 
 ```bash
-mvnw spring-boot:run -Dspring-boot.run.profiles=local
-```
-
-This method expects at least following env variables to be exported:
-
-```env
-APPLICATION_API_KEY=<API key>
-AWS_HOST_ENDPOINT=<AWS DynamoDB endpoint>
-AWS_ACCESS_KEY_ID=<AWS Access Key>
-AWS_SECRET_KEY=<AWS Secret Key>
-ACTUATOR_USERNAME=<username>
-ACTUATOR_PASSWORD=<password>
-SWAGGER_USERNAME=<username>
-ACTUATOR_PASSWORD=<password>
+./mvnw spring-boot:run -Dspring-boot.run.profiles=local
 ```
 
 ---
@@ -206,13 +193,13 @@ ACTUATOR_PASSWORD=<password>
 ### Unit tests only
 
 ```bash
-mvn test
+./mvnw test
 ```
 
 ### Unit tests + JaCoCo coverage enforcement
 
 ```bash
-mvn verify
+./mvnw verify
 ```
 
 The HTML coverage report is generated at `target/site/jacoco/index.html`.  
